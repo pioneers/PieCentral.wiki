@@ -1,7 +1,15 @@
 ## State Container: [Redux](http://redux.js.org/) and [redux-saga](https://redux-saga.github.io/redux-saga/)
 In short, Redux imagines all data will reside in a store, which basically an object (similar to Python dictionaries, Java Maps, Ruby Hashes). Actions are called to initiate changes, and reducers actually create the changes. redux-saga creates threads to deal better with asynchronous reducers.
 
-### Actions
+### [Actions](https://github.com/pioneers/PieCentral/tree/master/dawn/renderer/actions)
+Actions define the information to be transmitted to the store, and they are defined as objects. A related concept is an Action Creator, which are functions that create Actions (i.e. fill in values for object attributes). Normally, Actions need to be dispatched to actually make changes. However, thanks to [redux-react](https://github.com/reactjs/react-redux/blob/master/docs/api.md#api), action creation can implicitly call dispatch; this is done for Dawn's actions.
+
+Note: In Dawn colloquially uses the word action for both regular Actions and Action Creators, given how most Actions in Dawn are created by Action Creators.
+
+Note 2: Actions is also the main way the Main process can communicate to the renderer. This is done through [RendererBridge.js](https://github.com/pioneers/PieCentral/blob/master/dawn/main/RendererBridge.js).
+
+### [Reducers](https://github.com/pioneers/PieCentral/tree/master/dawn/renderer/reducers)
+Reducers
 
 ## Dawn - Runtime Communication
 Current updates to the communication's protocol can be found in this [doc](https://docs.google.com/document/d/1zN5c_VyqbmLbXPO8RW_ODcLZ3kIE3QjsvbnsvyxSwtE/edit).
