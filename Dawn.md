@@ -1,6 +1,12 @@
 
 ## Dawn - Runtime Communication
-Currently, the main mechanism for most communication is through sockets created from the Node.js [Dgram (UDP)](https://nodejs.org/dist/latest-v6.x/docs/api/dgram.html) and [Net (TCP)](https://nodejs.org/dist/latest-v6.x/docs/api/net.html) packages.
+Current updates to the communication's protocol can be found in this [doc](https://docs.google.com/document/d/1zN5c_VyqbmLbXPO8RW_ODcLZ3kIE3QjsvbnsvyxSwtE/edit).
+
+### Manual Communications: Student Code and Update Files
+Due to complexities in guaranteeing file integrity, it has been resolved to use an SFTP implementation to deal with larger files. To do so, we currently use the [ssh2](https://github.com/mscdex/ssh2#api) package's [SFTP-streams](https://github.com/mscdex/ssh2-streams/blob/master/SFTPStream.md) implementation as it is relatively OS-independent.
+
+### Background Communications
+Currently, the main mechanism for background communication is through sockets created from the Node.js [Dgram (UDP)](https://nodejs.org/dist/latest-v6.x/docs/api/dgram.html) and [Net (TCP)](https://nodejs.org/dist/latest-v6.x/docs/api/net.html) modules. To reduce latency, most data will be passed as [Protocol Buffers](https://developers.google.com/protocol-buffers/docs/overview), implemented through the [protobuf.js](https://github.com/dcodeIO/ProtoBuf.js/wiki) package. This means that data, commonly represented as objects, will need to be converted to and from protobufs throughout the communication process; the current implementation can be found in [Ansible.js](https://github.com/pioneers/PieCentral/blob/master/dawn/main/ansible/Ansible.js). The schema for what is to be sent to and received from the robot is found in the [ansible-protos](https://github.com/pioneers/PieCentral/tree/master/ansible-protos) folder. Any changes made to this must be clearly communicated to all, as changes here will affect implementation on both Dawn and Runtime's sides.
 
 ## Testing and Linting
 ### [Chai](http://chaijs.com/) and [Mocha](https://mochajs.org/)
