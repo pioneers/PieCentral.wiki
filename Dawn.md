@@ -10,9 +10,11 @@ Note 2: Actions is also the main way the Main process can communicate to the ren
 
 ### [Reducers](https://github.com/pioneers/PieCentral/tree/master/dawn/renderer/reducers)
 Reducers handle state/store changes. In Dawn, we use TYPE attributes in actions to allow for switch statements, and reducers are combined in [dawnApp.js](https://github.com/pioneers/PieCentral/blob/master/dawn/renderer/reducers/dawnApp.js) for easier usage. Reducers take in (state, action) as its input and return a new state. This new state is not a mutated version of the old one; it does copy everything from the old state using `...state` syntax. All normal reducers are pure functions.
+
 Any changes to the state can be monitored with listeners, though that is not currently used in Dawn. The state can be directly accessed with getState(), though Dawn normally uses React props to pass in information for code cleanliness.
 
-### Sagas
+### [Sagas](https://github.com/pioneers/PieCentral/blob/master/dawn/renderer/utils/sagas.js)
+Sagas provide more features to Redux; in particular, it allows for impure functions and asynchronous operations. It actually spins off as a separate process and intercepts actions. For Dawn, we use it to deal with Main process communications, Runtime heartbeats, and File operations.
 
 ## Dawn - Runtime Communication
 Current updates to the communication's protocol can be found in this [doc](https://docs.google.com/document/d/1zN5c_VyqbmLbXPO8RW_ODcLZ3kIE3QjsvbnsvyxSwtE/edit).
