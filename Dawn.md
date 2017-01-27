@@ -1,3 +1,7 @@
+## State Container: [Redux](http://redux.js.org/) and [redux-saga](https://redux-saga.github.io/redux-saga/)
+In short, Redux imagines all data will reside in a store, which basically an object (similar to Python dictionaries, Java Maps, Ruby Hashes). Actions are called to initiate changes, and reducers actually create the changes. redux-saga creates threads to deal better with asynchronous reducers.
+
+### Actions
 
 ## Dawn - Runtime Communication
 Current updates to the communication's protocol can be found in this [doc](https://docs.google.com/document/d/1zN5c_VyqbmLbXPO8RW_ODcLZ3kIE3QjsvbnsvyxSwtE/edit).
