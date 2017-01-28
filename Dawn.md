@@ -1,4 +1,4 @@
-
+![File Locations Mapped](https://drive.google.com/file/d/0B2_X5GOYQad1c1QtaE9tTmRUVjQ/view?usp=sharing)
 
 ## State Container: [Redux](http://redux.js.org/) and [redux-saga](https://redux-saga.github.io/redux-saga/)
 In short, Redux imagines all data will reside in a store, which basically an object (similar to Python dictionaries, Java Maps, Ruby Hashes). Actions are called to initiate changes, and reducers actually create the changes. redux-saga creates threads to deal better with asynchronous reducers.
