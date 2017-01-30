@@ -36,3 +36,7 @@ Given the high probability that there will be only one working test robot, Fake 
 
 ### [ESLint](http://eslint.org/)
 To maintain code quality, Dawn uses ESLint to enforce good practices. In doing so, it will fail to compile one's work unless it is fully complaint with current rules, which is currently based off of AirBnb's [best practices](https://github.com/airbnb/javascript). Any modifications for the rules can be created in [.eslintrc](https://github.com/pioneers/PieCentral/blob/master/dawn/.eslintrc) or [.eslintignore](https://github.com/pioneers/PieCentral/blob/master/dawn/.eslintignore). Please try to minimize changes on these as extensive changes may negate the benefits of linting.
+
+## Bugs
+### Folders/Pictures Missing in File Dialog
+This is a tmux-related error in the Electron stack. Solution is to run `make dawn-start`/`npm start` in anything except a tmux session.
