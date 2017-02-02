@@ -18,9 +18,9 @@
 3. Dawn scps to Runtime file with
    * Student code
    * Named Peripherals
-4. Dawn sends NotificationMessage.proto over TCP on port 1234
-5. Runtime receives uncorrupted scp file and sends NotificationMessage.proto over TCP back on port 1234
-6. If Dawn does not receive any TCP message, waits 1 second and resends NotificationMessage at max 3 more times
+4. Dawn sends Notification.proto over TCP on port 1234
+5. Runtime receives uncorrupted scp file and sends Notification.proto over TCP back on port 1234
+6. If Dawn does not receive any TCP message, waits 1 second and resends Notification.proto at max 3 more times
 7. If no response over TCP, Dawn errors out
 
 ### Restarting the Robot
