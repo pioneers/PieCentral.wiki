@@ -90,13 +90,6 @@ Runtime.proto
         repeated SensorData sensor_data = 2;
     }
 
-TCP.proto   
-*Proto for sending messages from Runtime to Dawn*   
-
-    message TCPData {
-        string console_output = 1;
-    }
-
 Ansible.proto  
 *Proto for sending messages from Dawn to Runtime*
 
