@@ -42,20 +42,23 @@
 3. Will then run initial configuration for Runtime
 
 ### Logical States:
-__Idle__  
-*Used when the runtime is running and student code is not running, regardless if Dawn is connected*   
-Runtime will continuously listen and receive on UDP port 1235
-If Dawn is connected:   
-   1. Runtime continues to send over sensor data over UDP on port 1236 with robot state set as idle
-   2. Dawn continues sends joystick data over UDP on port 1235 with robot state set as idle
+__Idle__  - When Runtime is running and student code is not running, regardless if Dawn is connected  
+
+1. Runtime will continuously listen and receive on UDP port 1235   
+2. If Dawn is connected:   
+3. Runtime continues to send over sensor data over UDP on port 1236 with robot state set as idle
+4. Dawn continues sends joystick data over UDP on port 1235 with robot state set as idle
+
 __Autonomous__  
    1. Used when student wishes to run autonomous code. 
    2. Dawn sends UDP messages to runtime on port 1235 with student code status as AUTO
    3. Runtime sends back UDP messages to dawn on port 1236 with robot status as AUTO
+
 __TeleOp__ 
    1. Used when student wishes to run teleop code. 
    2. Dawn sends UDP messages to runtime on port 1235 with student code status as TELEOP
    3. Runtime sends back UDP messages to dawn on port 1236 with robot status as TELEOP
+
 __EStop__  
    1. Used when student wishes to immediately stop all actions from the robot
 
@@ -115,5 +118,17 @@ Ansible.proto
         repeated Gamepad gamepads = 2;
         repeated string peripheral_names = 3;
     }
+
+Notification.proto   
+*Proto for messaging over TCP socket for both Runtime and Dawn*
+
+    syntax = "proto3";
+    message Notification {
+        String header = 1;
+        String msg = 2;
+    }
+
+
+
 
 
