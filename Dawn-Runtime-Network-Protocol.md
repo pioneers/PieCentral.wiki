@@ -14,14 +14,16 @@
              
 ### Copying Student Code Over
 1. Student presses upload button and the Upload flag is currently toggled in Dawn
-2. If Dawn not in logical idle state, Dawn errors
-3. Dawn scps to Runtime file with
+2. Dawn sends a TCP Notification proto on port 1234 to Runtime
+3. Runtime stops current threads and sends TCP Notification proto when its ready to receive student code. 
+
+4. If Dawn does not receive any TCP message, waits 1 second and resends Notification.proto at max 3 more times
+5. If no response over TCP, Dawn errors out
+
+6. If Dawn not in logical idle state, Dawn errors
+7. Dawn scps to Runtime file with
    * Student code
    * Named Peripherals
-4. Dawn sends Notification.proto over TCP on port 1234 (Dawn acts as a server and listens to a connection from Runtime). 
-5. Runtime receives uncorrupted scp file and sends Notification.proto over TCP back on port 1234
-6. If Dawn does not receive any TCP message, waits 1 second and resends Notification.proto at max 3 more times
-7. If no response over TCP, Dawn errors out
 
 ### Restarting the Robot
 1. Same as initial configuration
