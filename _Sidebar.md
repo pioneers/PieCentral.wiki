@@ -12,4 +12,4 @@
 
 [Hibike](https://github.com/pioneers/PieCentral/wiki/Hibike)
 
-[Field Control Software] (https://github.com/pioneers/PieCentral/wiki/Field-Control-Software)
+[Field Control Software](https://github.com/pioneers/PieCentral/wiki/Field-Control-Software)
