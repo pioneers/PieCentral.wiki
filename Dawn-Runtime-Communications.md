@@ -1,3 +1,9 @@
+### Uploading Student Code and Update Files
+Due to complexities of file transfers, it has been resolved to use an outside SFTP implementation to deal with file uploads. To do so, we currently use the [ssh2](https://github.com/mscdex/ssh2#api) package's [SFTP-streams](https://github.com/mscdex/ssh2-streams/blob/master/SFTPStream.md) implementation as it is relatively OS-independent. All this systems requires is the IP address to the destination.
+
+### Background Communications
+Currently, the main mechanism for background communication is through sockets created from the Node.js [Dgram (UDP)](https://nodejs.org/dist/latest-v7.x/docs/api/dgram.html) and [Net (TCP)](https://nodejs.org/dist/latest-v7.x/docs/api/net.html) modules. To enforce typing and reduce data transfers, data will be passed as [Protocol Buffers](https://developers.google.com/protocol-buffers/docs/overview), implemented through the [protobuf.js](https://github.com/dcodeIO/ProtoBuf.js/wiki) package. This means that data, commonly represented as objects, will need to be converted to and from protobufs throughout the communication process; the current implementation can be found in [Ansible.js](https://github.com/pioneers/PieCentral/blob/master/dawn/main/ansible/Ansible.js). The schema for what is to be sent to and received from the robot is found in the [ansible-protos](https://github.com/pioneers/PieCentral/tree/master/ansible-protos) folder. Any changes made to this must be clearly communicated to all, as changes here will affect implementation on both Dawn and Runtime's sides.
+
 ### Initial Configuration - 3 Total Connections, 2 UDP and 1 TCP   
 1. Dawn and Runtime initially in Idle State
 2. Dawn sends Ansible.proto messages over UDP with IP address to Runtime at 20 Hz
