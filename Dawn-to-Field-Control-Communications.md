@@ -1,0 +1,2 @@
+## With Field Control
+[LCM](https://lcm-proj.github.io/) is used as a guiding specification, and the implementation is based on [ws WebSockets library](https://github.com/websockets/ws) sending JSON back and forth on named channels to Field Control. Otherwise, treat it similarly to internal communications
